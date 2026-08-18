@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==================================================================== *
+ * Copilot Insights design system — graphite console.
+ *
+ * Two themes: `graphite` (default, on :root) and `daylight` (.theme-daylight).
+ * Every colour is an oklch token; components never hardcode one, because a
+ * literal that looks right on graphite inverts badly on daylight.
+ *
+ * The chrome is a console — cool surfaces, hairline borders, restrained glow.
+ * The DATA is not: series colours are fixed categorical slots, marks stay
+ * thin, grid stays recessive. Glow never touches a data mark, because a bloom
+ * around a bar changes its apparent size.
+ * ==================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+  --color-grid-line: var(--grid-line);
+  --color-axis-line: var(--axis-line);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ---- Graphite (default) --------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.18 0.014 258);
+  --foreground: oklch(0.95 0.006 250);
+  --surface: oklch(0.22 0.015 258);
+  --surface-2: oklch(0.26 0.017 258);
+  --card: oklch(0.215 0.015 258);
+  --card-foreground: oklch(0.95 0.006 250);
+  --popover: oklch(0.22 0.015 258);
+  --popover-foreground: oklch(0.95 0.006 250);
+  --primary: oklch(0.82 0.19 148);
+  --primary-foreground: oklch(0.18 0.03 150);
+  --secondary: oklch(0.28 0.018 258);
+  --secondary-foreground: oklch(0.93 0.006 250);
+  --muted: oklch(0.26 0.016 258);
+  --muted-foreground: oklch(0.68 0.014 255);
+  --accent: oklch(0.72 0.15 220);
+  --accent-foreground: oklch(0.16 0.03 240);
+  --destructive: oklch(0.65 0.2 22);
+  --destructive-foreground: oklch(0.98 0.005 250);
+  --success: oklch(0.78 0.17 152);
+  --success-foreground: oklch(0.18 0.03 150);
+  --warning: oklch(0.82 0.15 84);
+  --warning-foreground: oklch(0.2 0.03 80);
+  --info: oklch(0.74 0.13 236);
+  --info-foreground: oklch(0.17 0.03 240);
+  --border: oklch(0.32 0.015 258);
+  --input: oklch(0.3 0.015 258);
+  --ring: oklch(0.82 0.19 148);
+  --chart-1: oklch(0.82 0.19 148);
+  --chart-2: oklch(0.74 0.13 236);
+  --chart-3: oklch(0.82 0.15 84);
+  --chart-4: oklch(0.7 0.14 320);
+  --chart-5: oklch(0.72 0.16 30);
+  --sidebar: oklch(0.2 0.015 258);
+  --sidebar-foreground: oklch(0.93 0.006 250);
+  --sidebar-primary: oklch(0.82 0.19 148);
+  --sidebar-primary-foreground: oklch(0.18 0.03 150);
+  --sidebar-accent: oklch(0.26 0.016 258);
+  --sidebar-accent-foreground: oklch(0.93 0.006 250);
+  --sidebar-border: oklch(0.3 0.015 258);
+  --sidebar-ring: oklch(0.82 0.19 148);
+
+  --gradient-glow: radial-gradient(
+    900px 420px at 12% -10%,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 70%
+  );
+  --gradient-glow-2: radial-gradient(
+    700px 380px at 88% -20%,
+    color-mix(in oklab, var(--info) 18%, transparent),
+    transparent 70%
+  );
+  --shadow-panel:
+    0 1px 0 color-mix(in oklab, white 6%, transparent) inset,
+    0 18px 40px -24px oklch(0 0 0 / 0.9);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Daylight — soft paper light mode ------------------------------- */
+.theme-daylight {
+  color-scheme: light;
+  --background: oklch(0.98 0.005 250);
+  --foreground: oklch(0.24 0.02 258);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.006 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.02 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.02 258);
+  --primary: oklch(0.58 0.16 150);
+  --primary-foreground: oklch(0.99 0.005 150);
+  --secondary: oklch(0.945 0.008 250);
+  --secondary-foreground: oklch(0.28 0.02 258);
+  --muted: oklch(0.955 0.006 250);
+  --muted-foreground: oklch(0.5 0.015 255);
+  --accent: oklch(0.58 0.14 235);
+  --accent-foreground: oklch(0.99 0.005 240);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.99 0.005 250);
+  --success: oklch(0.58 0.15 152);
+  --success-foreground: oklch(0.99 0.005 150);
+  --warning: oklch(0.72 0.14 78);
+  --warning-foreground: oklch(0.22 0.03 80);
+  --info: oklch(0.58 0.13 236);
+  --info-foreground: oklch(0.99 0.005 240);
+  --border: oklch(0.9 0.008 255);
+  --input: oklch(0.9 0.008 255);
+  --ring: oklch(0.58 0.16 150);
+  --chart-1: oklch(0.58 0.16 150);
+  --chart-2: oklch(0.58 0.13 236);
+  --chart-3: oklch(0.7 0.14 78);
+  --chart-4: oklch(0.56 0.16 320);
+  --chart-5: oklch(0.6 0.17 30);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.24 0.02 258);
+  --sidebar-primary: oklch(0.58 0.16 150);
+  --sidebar-primary-foreground: oklch(0.99 0.005 150);
+  --sidebar-accent: oklch(0.955 0.006 250);
+  --sidebar-accent-foreground: oklch(0.28 0.02 258);
+  --sidebar-border: oklch(0.9 0.008 255);
+  --sidebar-ring: oklch(0.58 0.16 150);
+  --shadow-panel:
+    0 1px 0 color-mix(in oklab, white 80%, transparent) inset,
+    0 12px 30px -22px oklch(0.3 0.03 258 / 0.5);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Swapping the palette re-resolves every colour token at once, which would
+   otherwise start a colour transition on every element that has one. Held for
+   a single frame by the toggle, the whole page flips instantly instead. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ---- Data slots ------------------------------------------------------ *
+ * Declared once and resolved per theme: `var()` reads the cascaded value,
+ * so a slot follows whichever palette is active.
+ *
+ * Series order is the CVD-safety mechanism — blue, amber, green are
+ * separable under deutan and protan simulation at these lightnesses.
+ * -------------------------------------------------------------------- */
+:root {
+  --series-1: var(--chart-2); /* input   */
+  --series-2: var(--chart-3); /* cached  */
+  --series-3: var(--chart-1); /* output  */
+  --series-4: var(--chart-4); /* reserve */
+
+  /* Status — never reused as a series colour. */
+  --status-good: var(--success);
+  --status-warning: var(--warning);
+  --status-serious: var(--chart-5);
+  --status-critical: var(--destructive);
+
+  /* Chart chrome — derived from the border so it recedes in both themes. */
+  --grid-line: color-mix(in oklab, var(--border) 65%, transparent);
+  --axis-line: var(--border);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    @apply outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image: var(--gradient-glow), var(--gradient-glow-2);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ==================================================================== *
+ * Utilities
+ * ==================================================================== */
+
+/* The one container primitive — every card, table and chart sits on it. */
+@utility panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility panel-hover {
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  }
+}
+
+/* Figures in a column must align; `stat-value` is the only place that
+   decides how a number is set. */
+@utility stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility hairline {
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+/* Legacy alias — columns of numbers align without adopting the mono face. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Entrance motion ------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s var(--ease-out) both;
+}
+
+@keyframes sweep {
+  from {
+    stroke-dashoffset: var(--dash);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--status-good) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.live-dot {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Respect the user's motion preference — decoration stops, layout does not. */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .live-dot {
+    animation: none !important;
+  }
+  .panel-hover {
+    transition: none;
+  }
+  .panel-hover:hover {
+    transform: none;
+  }
+}

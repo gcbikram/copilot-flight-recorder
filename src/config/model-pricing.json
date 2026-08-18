@@ -1,0 +1,67 @@
+{
+  "effectiveFrom": "2026-08-01",
+  "creditUsd": 0.01,
+  "note": "USD per 1M tokens. Source: GitHub Copilot models-and-pricing, August 2026.",
+  "models": [
+    { "match": "claude-haiku-4.5", "vendor": "Anthropic", "display": "Claude Haiku 4.5", "tiers": [{ "tier": "default", "input": 1.0, "cached": 0.1, "cacheWrite": 1.25, "output": 5.0 }] },
+    { "match": "claude-sonnet-4.6", "vendor": "Anthropic", "display": "Claude Sonnet 4.6", "tiers": [{ "tier": "default", "input": 3.0, "cached": 0.3, "cacheWrite": 3.75, "output": 15.0 }] },
+    { "match": "claude-sonnet-4.5", "vendor": "Anthropic", "display": "Claude Sonnet 4.5", "tiers": [{ "tier": "default", "input": 3.0, "cached": 0.3, "cacheWrite": 3.75, "output": 15.0 }] },
+    { "match": "claude-sonnet-4", "vendor": "Anthropic", "display": "Claude Sonnet 4", "tiers": [{ "tier": "default", "input": 3.0, "cached": 0.3, "cacheWrite": 3.75, "output": 15.0 }] },
+    { "match": "claude-sonnet-5", "vendor": "Anthropic", "display": "Claude Sonnet 5", "tiers": [{ "tier": "default", "input": 2.0, "cached": 0.2, "cacheWrite": 2.5, "output": 10.0 }] },
+    { "match": "claude-opus-4.5", "vendor": "Anthropic", "display": "Claude Opus 4.5", "tiers": [{ "tier": "default", "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 25.0 }] },
+    { "match": "claude-opus-4.6", "vendor": "Anthropic", "display": "Claude Opus 4.6", "tiers": [{ "tier": "default", "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 25.0 }] },
+    { "match": "claude-opus-4.7", "vendor": "Anthropic", "display": "Claude Opus 4.7", "tiers": [{ "tier": "default", "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 25.0 }] },
+    { "match": "claude-opus-4.8", "vendor": "Anthropic", "display": "Claude Opus 4.8", "tiers": [{ "tier": "default", "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 25.0 }] },
+    { "match": "claude-opus-5", "vendor": "Anthropic", "display": "Claude Opus 5", "tiers": [{ "tier": "default", "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 25.0 }] },
+    { "match": "claude-fable-5", "vendor": "Anthropic", "display": "Claude Fable 5", "tiers": [{ "tier": "default", "input": 10.0, "cached": 1.0, "cacheWrite": 12.5, "output": 50.0 }] },
+
+    { "match": "gpt-5-mini", "vendor": "OpenAI", "display": "GPT-5 mini", "tiers": [{ "tier": "default", "input": 0.25, "cached": 0.025, "cacheWrite": 0, "output": 2.0 }] },
+    { "match": "gpt-5.3-codex", "vendor": "OpenAI", "display": "GPT-5.3-Codex", "tiers": [{ "tier": "default", "input": 1.75, "cached": 0.175, "cacheWrite": 0, "output": 14.0 }] },
+    { "match": "gpt-5.4-nano", "vendor": "OpenAI", "display": "GPT-5.4 nano", "tiers": [{ "tier": "default", "input": 0.2, "cached": 0.02, "cacheWrite": 0, "output": 1.25 }] },
+    { "match": "gpt-5.4-mini", "vendor": "OpenAI", "display": "GPT-5.4 mini", "tiers": [{ "tier": "default", "input": 0.75, "cached": 0.075, "cacheWrite": 0, "output": 4.5 }] },
+    { "match": "gpt-5.4", "vendor": "OpenAI", "display": "GPT-5.4", "tiers": [
+      { "tier": "default", "maxInput": 272000, "input": 2.5, "cached": 0.25, "cacheWrite": 0, "output": 15.0 },
+      { "tier": "long", "input": 5.0, "cached": 0.5, "cacheWrite": 0, "output": 22.5 }
+    ] },
+    { "match": "gpt-5.5", "vendor": "OpenAI", "display": "GPT-5.5", "tiers": [
+      { "tier": "default", "maxInput": 272000, "input": 5.0, "cached": 0.5, "cacheWrite": 0, "output": 30.0 },
+      { "tier": "long", "input": 10.0, "cached": 1.0, "cacheWrite": 0, "output": 45.0 }
+    ] },
+    { "match": "gpt-5.6-luna", "vendor": "OpenAI", "display": "GPT-5.6 Luna", "tiers": [
+      { "tier": "default", "maxInput": 200000, "input": 0.2, "cached": 0.02, "cacheWrite": 0.25, "output": 1.2 },
+      { "tier": "long", "input": 0.4, "cached": 0.04, "cacheWrite": 0.5, "output": 1.8 }
+    ] },
+    { "match": "gpt-5.6-sol", "vendor": "OpenAI", "display": "GPT-5.6 Sol", "tiers": [
+      { "tier": "default", "maxInput": 272000, "input": 5.0, "cached": 0.5, "cacheWrite": 6.25, "output": 30.0 },
+      { "tier": "long", "input": 10.0, "cached": 1.0, "cacheWrite": 12.5, "output": 45.0 }
+    ] },
+    { "match": "gpt-5.6-terra", "vendor": "OpenAI", "display": "GPT-5.6 Terra", "tiers": [
+      { "tier": "default", "maxInput": 272000, "input": 2.0, "cached": 0.2, "cacheWrite": 2.5, "output": 12.0 },
+      { "tier": "long", "input": 4.0, "cached": 0.4, "cacheWrite": 5.0, "output": 18.0 }
+    ] },
+
+    { "match": "gemini-3.1-pro", "vendor": "Google", "display": "Gemini 3.1 Pro", "tiers": [
+      { "tier": "default", "maxInput": 200000, "input": 2.0, "cached": 0.2, "cacheWrite": 0, "output": 12.0 },
+      { "tier": "long", "input": 4.0, "cached": 0.4, "cacheWrite": 0, "output": 18.0 }
+    ] },
+    { "match": "gemini-3.5-flash", "vendor": "Google", "display": "Gemini 3.5 Flash", "tiers": [{ "tier": "default", "input": 1.5, "cached": 0.15, "cacheWrite": 0, "output": 9.0 }] },
+    { "match": "gemini-3.6-flash", "vendor": "Google", "display": "Gemini 3.6 Flash", "tiers": [{ "tier": "default", "input": 0.75, "cached": 0.075, "cacheWrite": 0, "output": 3.75 }] },
+    { "match": "gemini-3.7-flash", "vendor": "Google", "display": "Gemini 3.7 Flash", "tiers": [{ "tier": "default", "input": 0.75, "cached": 0.075, "cacheWrite": 0, "output": 3.75 }] },
+
+    { "match": "mai-code-1.1-flash", "vendor": "Microsoft", "display": "MAI-Code-1.1-Flash", "tiers": [{ "tier": "default", "input": 0.2, "cached": 0.02, "cacheWrite": 0, "output": 1.2 }] },
+    { "match": "mai-code-1-flash", "vendor": "Microsoft", "display": "MAI-Code-1-Flash", "tiers": [{ "tier": "default", "input": 0.75, "cached": 0.075, "cacheWrite": 0, "output": 4.5 }] },
+
+    { "match": "grok-4.5", "vendor": "xAI", "display": "Grok 4.5", "tiers": [
+      { "tier": "default", "maxInput": 200000, "input": 2.0, "cached": 0.5, "cacheWrite": 0, "output": 6.0 },
+      { "tier": "long", "input": 4.0, "cached": 1.0, "cacheWrite": 0, "output": 12.0 }
+    ] },
+    { "match": "grok-4.6", "vendor": "xAI", "display": "Grok 4.6", "tiers": [
+      { "tier": "default", "maxInput": 200000, "input": 2.0, "cached": 0.5, "cacheWrite": 0, "output": 6.0 },
+      { "tier": "long", "input": 4.0, "cached": 1.0, "cacheWrite": 0, "output": 12.0 }
+    ] },
+
+    { "match": "kimi-k2.7-code", "vendor": "Moonshot", "display": "Kimi K2.7 Code", "tiers": [{ "tier": "default", "input": 0.95, "cached": 0.19, "cacheWrite": 0, "output": 4.0 }] },
+    { "match": "kimi-k3", "vendor": "Moonshot", "display": "Kimi K3", "tiers": [{ "tier": "default", "input": 3.0, "cached": 0.3, "cacheWrite": 0, "output": 15.0 }] },
+    { "match": "raptor-mini", "vendor": "GitHub", "display": "Raptor mini", "tiers": [{ "tier": "default", "input": 0.25, "cached": 0.025, "cacheWrite": 0, "output": 2.0 }] }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "harness",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["tsx", "scripts/harness.ts"],
+      "port": 5175
+    }
+  ]
+}

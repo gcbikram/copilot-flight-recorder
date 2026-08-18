@@ -1,0 +1,23 @@
+# Everything is bundled into dist/, so the sources and the toolchain that
+# produced them do not need to ship. vsce warns loudly if node_modules is
+# included, which with React and the tokenizer would be tens of megabytes.
+.claude/**
+.github/**
+.next/**
+.vscode/**
+node_modules/**
+scripts/**
+src/**
+build.mjs
+components.json
+eslint.config.mjs
+tsconfig.json
+tsconfig.tsbuildinfo
+next-env.d.ts
+next.config.ts
+todo.md
+AGENTS.md
+CLAUDE.md
+**/*.map
+**/.gitignore
+**/tsconfig.json

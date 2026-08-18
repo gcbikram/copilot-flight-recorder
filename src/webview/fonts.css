@@ -1,0 +1,74 @@
+/*
+ * Self-hosted faces.
+ *
+ * `next/font/google` fetched these at build time and rewrote the CSS to point
+ * at its own asset route. A webview enforces a CSP with no remote origins, so
+ * the files ship inside the extension instead and are served from beside this
+ * stylesheet — `dist/fonts/`, which the build copies out of the `@fontsource`
+ * packages. Relative URLs resolve against this file's own webview URI, so no
+ * `asWebviewUri` rewriting is needed here.
+ *
+ * Only the weights the app actually sets are shipped: the sans face is used at
+ * 400/500/600/700, the mono face at 400/500/600. Adding a `font-bold` in mono
+ * means adding the file to `FONTS` in `build.mjs` as well, or the browser will
+ * synthesise a bolder face and the figures will stop aligning.
+ *
+ * `--font-space-grotesk` and `--font-jetbrains-mono` are the variables
+ * `globals.css` already reads; only the mechanism that defines them changed.
+ */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-600.woff2") format("woff2");
+}
+
+:root {
+  --font-space-grotesk: "Space Grotesk";
+  --font-jetbrains-mono: "JetBrains Mono";
+}

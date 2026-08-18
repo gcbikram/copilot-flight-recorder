@@ -1,0 +1,9 @@
+/*
+ * The webview's single stylesheet.
+ *
+ * Tailwind's CLI compiles this to `dist/webview.css`, scanning `src/` for the
+ * utilities in use. Font declarations come first so the faces are registered
+ * before `globals.css` references them.
+ */
+@import "./fonts.css";
+@import "./globals.css";
