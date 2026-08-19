@@ -9,6 +9,28 @@ A VS Code extension. TypeScript · React 19 · Tailwind v4 · shadcn/ui · esbui
 
 ---
 
+## Some Highlights
+
+The dashboard brings Copilot usage, agent activity, model metadata and telemetry
+health into one local view.
+
+| Sessions overview | Agent activity |
+| --- | --- |
+| ![Sessions overview showing credits, tokens, sessions, turns and tool calls](media/sessions.png) | ![Agent activity showing wait time, first-token latency, files changed, shell commands and tool rounds](media/activity.png) |
+
+| Models and rates | Health and telemetry setup |
+| --- | --- |
+| ![Models and rates table showing observed models, billing source and token limits](media/models.png) | ![Health page showing debug logging setup and recent recorded sessions](media/health.png) |
+
+### Session drill-down
+
+![Session detail showing token meters, model context usage and the transcript](media/session-drilling.png)
+
+The extension icon used by the dashboard is available at
+[media/icon.png](media/icon.png).
+
+---
+
 ## Quick start
 
 Requires VS Code 1.96 or newer, Node 20 or newer to build, and at least one
